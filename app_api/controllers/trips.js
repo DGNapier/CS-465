@@ -96,7 +96,40 @@ const tripsUpdateTrip = async(req, res) => {
             // empty database
                 return res
                     .status(400)
-                    .json(err);
+                    .json("err");
+        } else {
+            // new trip
+                return res
+                    .status(200)
+                    .json(q);
+        }
+};
+
+// DELETE: /trips/:tripCode - deletes a trip
+// Regardless includes an HTML Status code and json message
+const tripsDeleteTrip = async(req, res) => {
+    const q = await Model
+        .findOneAndDelete(
+            { "code": req.params.tripCode },
+            {
+                code: req.body.code,
+                name: req.body.name,
+                length: req.body.length,
+                start: req.body.start,
+                resort: req.body.resort,
+                perPerson: req.body.perPerson,
+                image: req.body.image,
+                description: req.body.description
+            }
+        )
+        .exec();
+
+        if (!q) 
+            {
+            // empty database
+                return res
+                    .status(400)
+                    .json("err");
         } else {
             // new trip
                 return res
@@ -109,5 +142,6 @@ module.exports = {
     tripsList,
     tripsFindByCode,
     tripsAddTrip,
-    tripsUpdateTrip
+    tripsUpdateTrip,
+    tripsDeleteTrip
 };
